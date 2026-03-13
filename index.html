@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>儿童识字小报生成器</h1>
+            <p class="subtitle">AI 辅助生成 children's literacy newspaper</p>
+        </header>
+
+        <!-- API Key 设置 -->
+        <section class="settings-section" id="settingsSection">
+            <div class="api-key-input">
+                <label for="apiKey">API Key:</label>
+                <input type="password" id="apiKey" placeholder="请输入 kie.ai 的 API Key">
+                <button id="saveApiKey" class="btn btn-secondary">保存</button>
+            </div>
+            <p class="hint">API Key 仅保存在本地浏览器中，不会上传到任何服务器</p>
+        </section>
+
+        <!-- 步骤导航 -->
+        <nav class="steps-nav">
+            <div class="step active" data-step="1">
+                <span class="step-num">1</span>
+                <span class="step-text">主题</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+                <span class="step-num">2</span>
+                <span class="step-text">标题</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+                <span class="step-num">3</span>
+                <span class="step-text">生成</span>
+            </div>
+        </nav>
+
+        <!-- 步骤 1: 输入主题 -->
+        <section class="step-content active" id="step1">
+            <h2>选择主题/场景</h2>
+            <p class="instruction">请选择或输入本期识字小报的主题（如：超市、医院、公园）</p>
+
+            <div class="theme-suggestions">
+                <button class="theme-btn" data-theme="超市">超市</button>
+                <button class="theme-btn" data-theme="医院">医院</button>
+                <button class="theme-btn" data-theme="公园">公园</button>
+                <button class="theme-btn" data-theme="学校">学校</button>
+                <button class="theme-btn" data-theme="餐厅">餐厅</button>
+                <button class="theme-btn" data-theme="图书馆">图书馆</button>
+            </div>
+
+            <div class="input-group">
+                <label for="themeInput">或自定义主题：</label>
+                <input type="text" id="themeInput" placeholder="请输入主题...">
+            </div>
+
+            <button id="nextToStep2" class="btn btn-primary" disabled>下一步</button>
+        </section>
+
+        <!-- 步骤 2: 输入标题 -->
+        <section class="step-content" id="step2">
+            <h2>输入大标题</h2>
+            <p class="instruction">请输入小报的大标题（如：《走进超市》《快乐医院》）</p>
+
+            <div class="input-group">
+                <label for="titleInput">标题：</label>
+                <input type="text" id="titleInput" placeholder="请输入标题...">
+            </div>
+
+            <div class="button-group">
+                <button id="backToStep1" class="btn btn-secondary">上一步</button>
+                <button id="generatePrompt" class="btn btn-primary">生成提示词</button>
+            </div>
+        </section>
+
+        <!-- 步骤 3: 预览与生成 -->
+        <section class="step-content" id="step3">
+            <h2>预览与生成</h2>
+            <p class="instruction">您可以编辑提示词，然后点击生成图片</p>
+
+            <div class="prompt-preview">
+                <label for="generatedPrompt">生成的提示词：</label>
+                <textarea id="generatedPrompt" rows="15"></textarea>
+            </div>
+
+            <div class="generation-options">
+                <div class="option-group">
+                    <label for="aspectRatio">宽高比：</label>
+                    <select id="aspectRatio">
+                        <option value="1:1">1:1 (方形)</option>
+                        <option value="2:3">2:3 (竖版)</option>
+                        <option value="3:4">3:4 (竖版)</option>
+                        <option value="4:5">4:5 (竖版)</option>
+                        <option value="9:16">9:16 (手机竖屏)</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label for="resolution">分辨率：</label>
+                    <select id="resolution">
+                        <option value="1K">1K</option>
+                        <option value="2K">2K</option>
+                        <option value="4K">4K</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="backToStep2" class="btn btn-secondary">上一步</button>
+                <button id="generateImage" class="btn btn-primary">生成图片</button>
+            </div>
+
+            <!-- 生成状态 -->
+            <div class="generation-status" id="generationStatus" style="display: none;">
+                <div class="spinner"></div>
+                <p id="statusText">正在生成...</p>
+            </div>
+
+            <!-- 结果展示 -->
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h3>生成结果</h3>
+                <div class="image-container">
+                    <img id="generatedImage" alt="生成的儿童识字小报">
+                </div>
+                <a id="downloadLink" class="btn btn-secondary" download>下载图片</a>
+                <button id="startOver" class="btn btn-secondary">重新开始</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
